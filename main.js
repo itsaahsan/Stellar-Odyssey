@@ -26,8 +26,22 @@ class StellarOdyssey {
         this.createWorlds();
         this.setupPostProcessing();
         this.setupEventListeners();
+        this.applyInitialWorld();
         this.animate();
         this.simulateLoading();
+    }
+
+    applyInitialWorld() {
+        const hash = window.location.hash.replace('#', '');
+        const valid = ['nebula', 'blackhole', 'crystal', 'aurora'];
+        if (valid.includes(hash)) {
+            const btn = document.querySelector(`.nav-btn[data-world="${hash}"]`);
+            if (btn) {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                this.switchWorld(hash);
+            }
+        }
     }
 
     init() {
