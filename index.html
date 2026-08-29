@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Odyssey | Explore the Cosmos</title>
+    <meta name="description" content="An immersive 3D journey through cosmic worlds - Nebula, Black Holes, Crystal Caves, and Aurora Borealis">
+    <meta name="author" content="itsaahsan">
+    <meta property="og:title" content="Stellar Odyssey | 3D Websites Hackathon">
+    <meta property="og:description" content="Explore 4 breathtaking cosmic worlds in this immersive 3D web experience">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#11088;</text></svg>">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader-container">
+            <div class="loader">
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+            </div>
+            <div class="loading-content">
+                <h2 class="loading-title">Stellar Odyssey</h2>
+                <p class="loading-text">Initializing cosmic parameters...</p>
+                <div class="loading-bar">
+                    <div class="loading-progress" id="loading-progress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="webgl-canvas"></canvas>
+
+    <div id="ui-overlay">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">&#11088;</span>
+                <span class="logo-text">Stellar Odyssey</span>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-world="nebula">
+                    <span class="nav-icon">&#127752;</span>
+                    <span class="nav-label">Nebula</span>
+                </button>
+                <button class="nav-btn" data-world="blackhole">
+                    <span class="nav-icon">&#127756;</span>
+                    <span class="nav-label">Black Hole</span>
+                </button>
+                <button class="nav-btn" data-world="crystal">
+                    <span class="nav-icon">&#128142;</span>
+                    <span class="nav-label">Crystal Cave</span>
+                </button>
+                <button class="nav-btn" data-world="aurora">
+                    <span class="nav-icon">&#127754;</span>
+                    <span class="nav-label">Aurora</span>
+                </button>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" id="info-btn" title="About">
+                    <span>&#9432;</span>
+                </button>
+                <button class="icon-btn" id="fullscreen-btn" title="Fullscreen">
+                    <span>&#9974;</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="world-info" id="world-info">
+            <div class="world-badge" id="world-badge">World 1/4</div>
+            <h1 id="world-title">Cosmic Nebula</h1>
+            <p id="world-desc">Drift through swirling clouds of interstellar gas and newborn stars</p>
+            <div class="world-stats">
+                <div class="world-stat">
+                    <span class="world-stat-icon">&#10024;</span>
+                    <span id="world-particles">15,000</span>
+                </div>
+                <div class="world-stat">
+                    <span class="world-stat-icon">&#128293;</span>
+                    <span id="world-objects">20</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-hint">
+            <div class="hint-item">
+                <span class="hint-icon">&#128433;</span>
+                <span>Click & Drag</span>
+            </div>
+            <div class="separator">|</div>
+            <div class="hint-item">
+                <span class="hint-icon">&#128270;</span>
+                <span>Scroll to Zoom</span>
+            </div>
+            <div class="separator">|</div>
+            <div class="hint-item">
+                <span class="hint-icon">&#128072;</span>
+                <span>Click Objects</span>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-value" id="particle-count">0</span>
+                <span class="stat-label">Particles</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="fps-counter">60</span>
+                <span class="stat-label">FPS</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="portal-modal" class="hidden">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <div class="modal-icon" id="modal-icon">&#10024;</div>
+            <h2 id="modal-title">Welcome</h2>
+            <p id="modal-desc">Description</p>
+            <div class="modal-divider"></div>
+            <div class="modal-particles" id="modal-particles"></div>
+        </div>
+    </div>
+
+    <div id="about-modal" class="hidden">
+        <div class="modal-content about-content">
+            <button class="close-btn">&times;</button>
+            <div class="about-header">
+                <span class="about-icon">&#11088;</span>
+                <h2>Stellar Odyssey</h2>
+            </div>
+            <p class="about-subtitle">An Immersive 3D Cosmic Experience</p>
+            <div class="about-divider"></div>
+            <div class="about-section">
+                <h3>Inspiration</h3>
+                <p>Inspired by the vastness of space and the beauty of cosmic phenomena, Stellar Odyssey was created to evoke wonder and curiosity about the universe. Each world represents a different aspect of celestial beauty - from the swirling gases of nebulae to the mysterious power of black holes.</p>
+            </div>
+            <div class="about-section">
+                <h3>Technologies</h3>
+                <div class="tech-tags">
+                    <span class="tech-tag">Three.js</span>
+                    <span class="tech-tag">WebGL</span>
+                    <span class="tech-tag">GLSL Shaders</span>
+                    <span class="tech-tag">Post-Processing</span>
+                    <span class="tech-tag">ES6 Modules</span>
+                    <span class="tech-tag">CSS3</span>
+                </div>
+            </div>
+            <div class="about-section">
+                <h3>Features</h3>
+                <ul class="feature-list">
+                    <li>4 unique, fully interactive 3D worlds</li>
+                    <li>Custom GLSL shaders for visual effects</li>
+                    <li>Real-time particle systems with 50,000+ particles</li>
+                    <li>Cinematic bloom post-processing</li>
+                    <li>Interactive objects with lore and storytelling</li>
+                    <li>Responsive design for all devices</li>
+                    <li>Smooth transitions between worlds</li>
+                </ul>
+            </div>
+            <div class="about-footer">
+                <p>Built for the 3D Websites Hackathon</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
